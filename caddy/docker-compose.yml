@@ -16,7 +16,6 @@ services:
       - "80:80"
       - "443:443"
       - "443:443/udp"
-      - "7000:7000"
     volumes:
       - ${CONFIG_PATH}caddy:/etc/caddy
       - ${DATA_PATH}caddy:/data/caddy
