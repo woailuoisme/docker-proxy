@@ -1,8 +1,8 @@
 services:
   caddy:
-    build:
-      context: .
+    image: jiaoio/caddy-base:2.11
     container_name: caddy
+    command: caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
     environment:
       - SITE_ADDRESS=${SITE_ADDRESS}
       - CF_API_TOKEN=${CF_API_TOKEN}
@@ -17,8 +17,14 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ${CONFIG_PATH}caddy:/etc/caddy
+      - ./config:/etc/caddy:ro
       - ${DATA_PATH}caddy:/data/caddy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "-Y", "off", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
     restart: always
     networks:
       - proxy

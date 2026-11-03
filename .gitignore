@@ -1,37 +1,29 @@
-/homepage/logs
-/data/
-/backup/
-/.env
-/logs/
+# ── 环境配置文件 ─────────────────────────────────────────────────────────────
 .env
-.env.local
-.env.product
-/authelia/db.sqlite3
+.env.*
+!.env.example
 
-./3xui/db
-/3xui/db/x-ui.db
-.zed
-.codebuddy
-.qoder
-.idea
-.DS_Store
+# ── 运行时持久化数据与日志 ───────────────────────────────────────────────────
+/data/
+/logs/
+/backup/
+/3xui/db/
 
-cloudflare.ini
-aliyun.ini
-registry.ini
-./scripts/registry.ini
-
-./certbot/conf/aliyun.ini
-./certbot/conf/cloudflare.ini
-
-certbot/conf/renewal/
+# ── 凭据与私密配置 ─────────────────────────────────────────────────────────
+*.ini
 ssh/
-authelia/config/db.sqlite3
 
-/pgbouncer/userlist.txt
+# ── 系统与编辑器缓存 ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.zed/
+.codebuddy/
+.qoder/
+.rumdl_cache/
 
-.agents
-.claude
-.kiro
-.specify
-
+# ── AI 助手工具缓存 ─────────────────────────────────────────────────────────
+.agents/
+.claude/
+.kiro/
+.specify/

@@ -1,10 +1,11 @@
 services:
   dozzle:
     container_name: dozzle
-    image: amir20/dozzle:v11
+    image: amir20/dozzle:v11.4
     restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${DATA_PATH}dozzle:/data
     ports:
       - "8180:8080"
     environment:

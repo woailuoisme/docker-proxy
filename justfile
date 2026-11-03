@@ -34,6 +34,10 @@ lint-caddy:
     fi
     docker-compose run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 
+# 平滑热重载 Caddy 配置（修改后即刻生效，零停机）
+reload-caddy:
+    docker-compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+
 # 测试 Caddy 代理
 test-caddy-proxy:
     ./scripts/test_caddy_proxy.sh

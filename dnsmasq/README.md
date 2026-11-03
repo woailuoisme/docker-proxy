@@ -47,7 +47,7 @@ ping -c 1 example.local
 
 ## Clash Verge 配置（可选）
 
-如果使用 Clash Verge，可以在配置中添加 DNS 规则，将 `.test` 和 `.local` 域名转发到 dnsmasq：
+如果使用 Clash Verge，可以在配置中添加 DNS 规则，将 `.test` 和 `.local` 域名转发到 dnsmasq： <!-- rumdl-disable-line line-length -->
 
 ```yaml
 dns:
