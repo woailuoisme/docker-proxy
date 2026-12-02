@@ -1,10 +1,7 @@
 [tools]
-
 shellcheck = "latest"
 shfmt = "latest"
-# Docker 工具
 hadolint = "latest"
-# Task runner
 just = "latest"
 
 [settings]

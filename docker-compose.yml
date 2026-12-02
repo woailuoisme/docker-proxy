@@ -4,13 +4,17 @@ networks:
     external: ${NETWORK_EXTERNAL:-false}
 
 include:
-  # - socket-proxy/docker-compose.yml
-  # - dnsmasq/docker-compose.yml
   - caddy/docker-compose.yml
-  # - sablier/docker-compose.yml
   - 3xui/docker-compose.yml
   - dozzle/docker-compose.yml
+  # - socket-proxy/docker-compose.yml
+  # - dnsmasq/docker-compose.yml
+  # - crowdsec/docker-compose.yml
+  # - arcane/docker-compose.yml
+  # - sablier/docker-compose.yml
   # - beszel/docker-compose.yml
   # - beszel-agent/docker-compose.yml
-  - netbird/docker-compose.yml
+  # - netbird/docker-compose.yml
+  # - rustdesk/docker-compose.yml
   # - tailscale/docker-compose.yml
+

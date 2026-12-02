@@ -1,0 +1,35 @@
+services:
+  crowdsec:
+    container_name: crowdsec
+    image: crowdsecurity/crowdsec:v1.8.2-slim
+    restart: unless-stopped
+    environment:
+      - TZ=${TIMEZONE:-Asia/Shanghai}
+      # SQLite WAL：多网关高频写入时避免 database is locked
+      - USE_WAL=true
+      # 只装 Caddy 相关场景；traefik / appsec-* 未部署，装了也采集不到数据
+      - COLLECTIONS=crowdsecurity/caddy crowdsecurity/http-cve crowdsecurity/base-http-scenarios crowdsecurity/whitelist-good-actors
+      # 与 caddy 的 CROWDSEC_BOUNCER_KEY_CADDY 必须完全一致，否则 bouncer 拉不到决策
+      - BOUNCER_KEY_caddy=${CROWDSEC_BOUNCER_KEY_CADDY:?required}
+    volumes:
+      # 自定义采集定义与白名单精准挂载（即改即生效，不遮蔽官方规则）
+      - ./config/acquis.d:/etc/crowdsec/acquis.d:ro
+      - ./config/parsers/s02-enrich/custom-whitelists.yaml:/etc/crowdsec/parsers/s02-enrich/custom-whitelists.yaml:ro
+      # 持久化数据与 Hub 动态配置
+      - ${DATA_PATH}crowdsec/data:/var/lib/crowdsec/data
+      - ${DATA_PATH}crowdsec/config:/etc/crowdsec
+      # 与 caddy 容器共用同一宿主目录（LOG_PATH），只读采集其 JSON 访问日志
+      - ${LOG_PATH}caddy:/var/log/caddy:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cscli lapi status > /dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      start_period: 5s
+      retries: 5
+    networks:
+      - proxy
+
+# caddy 经服务名 crowdsec:8080 访问 LAPI，无需暴露端口
+networks:
+  proxy:
+    external: true

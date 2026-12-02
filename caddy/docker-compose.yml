@@ -10,8 +10,10 @@ services:
       - PREFIX_SITE_XUI_SUB=${PREFIX_SITE_XUI_SUB}
       - PREFIX_SITE_DOZZLE=${PREFIX_SITE_DOZZLE}
       - PREFIX_SITE_BESZEL=${PREFIX_SITE_BESZEL}
+      # CrowdSec bouncer 认证密钥，必须与 crowdsec 的 BOUNCER_KEY_caddy 完全一致
+      - CROWDSEC_BOUNCER_KEY_CADDY=${CROWDSEC_BOUNCER_KEY_CADDY:?required}
       # (绕开宿主机的代理) dozzle/3xui/beszel(caddyfile 使用它们的服务) 是 Docker 内网服务名，.${SITE_ADDRESS} 覆盖公开域名。
-      - NO_PROXY=localhost,127.0.0.1,dozzle,3xui,beszel,.${SITE_ADDRESS}
+      - NO_PROXY=localhost,127.0.0.1,dozzle,3xui,beszel,crowdsec,.${SITE_ADDRESS}
     ports:
       - "80:80"
       - "443:443"
@@ -19,6 +21,8 @@ services:
     volumes:
       - ./config:/etc/caddy:ro
       - ${DATA_PATH}caddy:/data/caddy
+      # 访问日志 JSON 落盘，供 crowdsec 以只读方式采集同一宿主目录
+      - ${LOG_PATH}caddy:/var/log/caddy
     healthcheck:
       test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "-Y", "off", "http://127.0.0.1/health"]
       interval: 30s

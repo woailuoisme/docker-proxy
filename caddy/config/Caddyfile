@@ -2,6 +2,16 @@
 	import snippets/global-log.conf
 	acme_dns cloudflare {env.CF_API_TOKEN}
 
+	# crowdsec 不是内置有序指令，必须显式排序（官方建议放在最前）
+	order crowdsec first
+
+	# CrowdSec bouncer：从 LAPI 拉取封禁决策，命中即拦截；密钥与 crowdsec 的 BOUNCER_KEY_caddy 一致
+	crowdsec {
+		api_url http://crowdsec:8080
+		api_key {env.CROWDSEC_BOUNCER_KEY_CADDY}
+		ticker_interval 15s
+	}
+
 	# 80 端口仅启用 HTTP/1.1，避免无 TLS 警告
 	servers :80 {
 		protocols h1
